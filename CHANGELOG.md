@@ -1,5 +1,20 @@
 # Changelog
 
+## [7.0.1] - 2026-12-29
+
+### Security
+
+- API-07: `Response::setErrorContent()` now uses the public message and HTTP
+  status registered in `ErrorHelper`. Unregistered errors return HTTP 500 with
+  `Internal server error`. The original error code is preserved. Exception
+  text no longer overrides public messages, even with diagnostics enabled.
+- Register client-facing messages with `ErrorHelper::error()` before handling
+  requests. Keep exception details in redacted application logs. Explicit
+  `userInfo` remains public and must contain only client-safe data. Enable
+  developer diagnostics only in trusted development environments.
+- Applications using the GraphQL response class also need
+  `redound/phalcon-graphql ^9.0.2` for the corresponding API-07 fix.
+
 ## [7.0.0] - 2026-10-15
 
 This major release mitigates the high-priority route authorization and
@@ -156,4 +171,5 @@ use the recommended JWT 7.2.1 dependency for deployment.
 `phalcon-graphql` 9.0.0 currently requires `phalcon-api ^6.0.0`, so it cannot use
 this release without a separately tested phalcon-graphql dependency update.
 
+[7.0.1]: https://github.com/redound/phalcon-api/compare/v7.0.0...v7.0.1
 [7.0.0]: https://github.com/redound/phalcon-api/compare/v6.0.0...v7.0.0

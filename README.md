@@ -12,7 +12,7 @@ authentication, token parsing, request handling and responses.
 ## Installation
 
 ```sh
-composer require redound/phalcon-api:^7.0
+composer require redound/phalcon-api:^7.0.1
 ```
 
 For JWT authentication, also install the optional JWT dependency:
